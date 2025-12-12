@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>塔羅牌介紹｜隨機抽牌</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        section {
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #764ba2;
+            margin-top: 15px;
+            margin-bottom: 10px;
+        }
+
+        .intro-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .intro-section p {
+            margin-bottom: 10px;
+        }
+
+        .suits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .suit-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .suit-card h4 {
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .controls {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .control-group {
+            margin-bottom: 20px;
+        }
+
+        .control-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .control-group select,
+        .control-group input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        .control-group select:focus,
+        .control-group input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .checkbox-group label {
+            margin-bottom: 0;
+            cursor: pointer;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        button {
+            flex: 1;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .btn-draw {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-draw:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-clear {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-clear:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        .results {
+            margin-top: 30px;
+        }
+
+        .initial-message {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+            font-size: 1.2em;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .card-result {
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .card-result:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-position {
+            font-size: 0.9em;
+            color: #764ba2;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .card-name {
+            font-size: 1.5em;
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .card-orientation {
+            display: inline-block;
+            padding: 5px 10px;
+            background: #667eea;
+            color: white;
+            border-radius: 5px;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+
+        .card-orientation.reversed {
+            background: #764ba2;
+        }
+
+        .card-keywords {
+            margin-bottom: 10px;
+        }
+
+        .keyword-tag {
+            display: inline-block;
+            padding: 3px 8px;
+            background: #e9ecef;
+            color: #495057;
+            border-radius: 3px;
+            font-size: 0.85em;
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+
+        .card-meaning {
+            color: #555;
+            line-height: 1.6;
+            margin-top: 10px;
+        }
+
+        .summary-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+            margin-top: 20px;
+        }
+
+        .summary-section h3 {
+            color: #667eea;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .summary-text {
+            color: #333;
+            line-height: 1.8;
+            font-size: 1.05em;
+        }
+
+        .question-display {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #ffc107;
+            margin-bottom: 20px;
+        }
+
+        .question-display strong {
+            color: #856404;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔮 塔羅牌介紹｜隨機抽牌 🔮</h1>
+            <p>探索內在智慧，照見當下處境</p>
+        </header>
+
+        <div class="content">
+            <!-- 介紹區 -->
+            <section id="introduction">
+                <h2>什麼是塔羅牌？</h2>
+                <div class="intro-section">
+                    <p><strong>塔羅牌（Tarot）</strong>是一套由 78 張牌組成的占卜工具，用於自我探索、情境梳理與內在對話。</p>
+                    
+                    <h3>📚 牌組結構</h3>
+                    <p><strong>大阿爾克那（Major Arcana）：</strong>22 張，代表生命中的重要課題與轉折（如愚者、魔術師、女祭司等）</p>
+                    <p><strong>小阿爾克那（Minor Arcana）：</strong>56 張，分為四個花色，描述日常生活中的經驗與細節</p>
+
+                    <h3>🎴 四大花色</h3>
+                    <div class="suits-grid">
+                        <div class="suit-card">
+                            <h4>權杖（Wands）</h4>
+                            <p>行動、熱情、創造、冒險</p>
+                        </div>
+                        <div class="suit-card">
+                            <h4>聖杯（Cups）</h4>
+                            <p>情感、關係、直覺、愛</p>
+                        </div>
+                        <div class="suit-card">
+                            <h4>寶劍（Swords）</h4>
+                            <p>思考、壓力、溝通、決策</p>
+                        </div>
+                        <div class="suit-card">
+                            <h4>錢幣（Pentacles）</h4>
+                            <p>金錢、現實、資源、物質</p>
+                        </div>
+                    </div>
+
+                    <h3>⚖️ 正位與逆位</h3>
+                    <p><strong>正位（Upright）：</strong>牌卡以正常方向呈現，通常代表該牌的直接意義、順暢能量</p>
+                    <p><strong>逆位（Reversed）：</strong>牌卡倒轉呈現，可能代表阻礙、內化、過度或不足的能量</p>
+
+                    <h3>💡 提問建議</h3>
+                    <p>• 使用開放式問題：「我可以如何⋯⋯」、「什麼能幫助我⋯⋯」</p>
+                    <p>• 避免是非題：「會不會⋯⋯」、「他愛不愛我」</p>
+                    <p>• 聚焦於自己可控制的面向，而非他人的想法或未來的確定結果</p>
+
+                    <p style="margin-top: 15px; color: #856404; background: #fff3cd; padding: 10px; border-radius: 5px;">
+                        <strong>⚠️ 重要提醒：</strong>塔羅牌是自我探索工具，不應用於醫療、法律、投資等專業決策，也不保證預測未來。
+                    </p>
+                </div>
+            </section>
+
+            <!-- 控制區 -->
+            <section id="controls">
+                <h2>開始抽牌</h2>
+                <div class="controls">
+                    <div class="control-group">
+                        <label for="spread-select">選擇牌陣：</label>
+                        <select id="spread-select">
+                            <option value="single">單張（核心提醒）</option>
+                            <option value="three">三張（狀況／建議／結果）</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="question-input">你的問題（選填）：</label>
+                        <input type="text" id="question-input" placeholder="例如：我該如何面對目前的工作困境？">
+                    </div>
+
+                    <div class="control-group checkbox-group">
+                        <input type="checkbox" id="reversed-checkbox" checked>
+                        <label for="reversed-checkbox">啟用逆位</label>
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn-draw" id="draw-button">🎴 抽牌</button>
+                        <button class="btn-clear" id="clear-button">🗑️ 清除</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 結果區 -->
+            <section id="results">
+                <h2>抽牌結果</h2>
+                <div id="results-content">
+                    <div class="initial-message">
+                        尚未抽牌，請在上方選擇牌陣後點擊「抽牌」按鈕
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        // 塔羅牌資料庫（Major Arcana - 12 張作為 MVP）
+        const TAROT_CARDS = [
+            {
+                id: 0,
+                name: '愚者 The Fool',
+                keywords: ['新開始', '冒險', '純真', '自由'],
+                uprightMeaning: '代表新的開始與冒險精神。現在是放下顧慮、勇敢踏出第一步的時刻，保持開放與好奇心。',
+                reversedMeaning: '可能過於魯莽或缺乏準備。建議在行動前多加思考，避免因衝動而造成不必要的風險。'
+            },
+            {
+                id: 1,
+                name: '魔術師 The Magician',
+                keywords: ['行動力', '創造', '技能', '資源'],
+                uprightMeaning: '你具備實現目標所需的一切資源與能力。現在是展現才華、採取行動的絕佳時機。',
+                reversedMeaning: '可能缺乏自信或濫用才能。需要重新評估自己的能力，避免操縱他人或自欺欺人。'
+            },
+            {
+                id: 2,
+                name: '女祭司 The High Priestess',
+                keywords: ['直覺', '內在智慧', '神秘', '潛意識'],
+                uprightMeaning: '傾聽內在的聲音與直覺。答案可能尚未完全顯現，需要靜心等待與觀察。',
+                reversedMeaning: '可能忽視內在直覺或過度依賴他人意見。建議重新連結自己的內在智慧。'
+            },
+            {
+                id: 3,
+                name: '皇后 The Empress',
+                keywords: ['豐盛', '滋養', '創造力', '母性'],
+                uprightMeaning: '象徵豐盛與滋養的能量。現在是創造、培育與享受成果的時期，善待自己與他人。',
+                reversedMeaning: '可能過度付出而忽略自己，或創造力受阻。需要找回自我照顧與平衡。'
+            },
+            {
+                id: 4,
+                name: '皇帝 The Emperor',
+                keywords: ['結構', '權威', '穩定', '領導'],
+                uprightMeaning: '建立秩序與結構的時刻。運用理性與紀律來達成目標，掌握主導權。',
+                reversedMeaning: '可能過於控制或缺乏彈性。需要在權威與包容之間找到平衡。'
+            },
+            {
+                id: 5,
+                name: '教皇 The Hierophant',
+                keywords: ['傳統', '信仰', '教導', '體制'],
+                uprightMeaning: '尋求傳統智慧或專業指引。透過學習與遵循既有規範來獲得成長。',
+                reversedMeaning: '可能過於墨守成規或反叛傳統。需要在遵循與創新之間找到自己的道路。'
+            },
+            {
+                id: 6,
+                name: '戀人 The Lovers',
+                keywords: ['選擇', '關係', '和諧', '價值觀'],
+                uprightMeaning: '面臨重要抉擇，特別是關於關係或價值觀。選擇需與內心真實想法一致。',
+                reversedMeaning: '關係中可能存在不和諧或價值觀衝突。需要誠實面對自己的真實感受。'
+            },
+            {
+                id: 7,
+                name: '戰車 The Chariot',
+                keywords: ['意志力', '前進', '控制', '勝利'],
+                uprightMeaning: '憑藉堅定意志與自律來克服障礙。保持專注與決心，朝目標前進。',
+                reversedMeaning: '可能失去方向或過度強硬。需要重新檢視目標，並在前進與妥協間取得平衡。'
+            },
+            {
+                id: 8,
+                name: '力量 Strength',
+                keywords: ['勇氣', '耐心', '同理心', '內在力量'],
+                uprightMeaning: '以溫柔與耐心來面對挑戰。真正的力量來自內在的勇氣與同理心。',
+                reversedMeaning: '可能缺乏自信或過度強勢。需要重新連結內在的溫柔力量。'
+            },
+            {
+                id: 9,
+                name: '隱者 The Hermit',
+                keywords: ['內省', '智慧', '獨處', '指引'],
+                uprightMeaning: '需要獨處與內省的時刻。透過靜心與反思來尋找內在的智慧與方向。',
+                reversedMeaning: '可能過度孤立或逃避。需要在獨處與連結他人之間找到平衡。'
+            },
+            {
+                id: 10,
+                name: '命運之輪 Wheel of Fortune',
+                keywords: ['變化', '循環', '機運', '轉折'],
+                uprightMeaning: '生命處於轉變的階段。順應變化的韻律，把握新的機會。',
+                reversedMeaning: '可能抗拒變化或運氣不佳。需要接受生命的起伏，保持彈性。'
+            },
+            {
+                id: 11,
+                name: '正義 Justice',
+                keywords: ['公平', '真相', '因果', '決策'],
+                uprightMeaning: '追求公平與真相的時刻。做出理性客觀的決定，承擔相應的責任。',
+                reversedMeaning: '可能面臨不公或逃避責任。需要誠實面對真相，做出公正的判斷。'
+            }
+        ];
+
+        // 牌陣定義
+        const SPREAD_TYPES = {
+            SINGLE: 'single',
+            THREE: 'three'
+        };
+        
+        const SPREADS = {
+            [SPREAD_TYPES.SINGLE]: {
+                count: 1,
+                positions: ['核心提醒']
+            },
+            [SPREAD_TYPES.THREE]: {
+                count: 3,
+                positions: ['狀況', '建議', '結果']
+            }
+        };
+
+        // DOM 元素
+        const spreadSelect = document.getElementById('spread-select');
+        const questionInput = document.getElementById('question-input');
+        const reversedCheckbox = document.getElementById('reversed-checkbox');
+        const drawButton = document.getElementById('draw-button');
+        const clearButton = document.getElementById('clear-button');
+        const resultsContent = document.getElementById('results-content');
+
+        // 隨機抽牌函數（不重複）
+        function drawCards(count, allowReversed) {
+            const deck = [...TAROT_CARDS];
+            const drawn = [];
+            
+            for (let i = 0; i < count; i++) {
+                const randomIndex = Math.floor(Math.random() * deck.length);
+                const card = deck.splice(randomIndex, 1)[0];
+                const isReversed = allowReversed && Math.random() < 0.5;
+                
+                drawn.push({
+                    ...card,
+                    isReversed: isReversed
+                });
+            }
+            
+            return drawn;
+        }
+
+        // 轉義 HTML 以防止 XSS
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // 生成總結（三張牌）
+        function generateSummary(cards, question) {
+            // 驗證卡片數量
+            if (!cards || cards.length < 3) {
+                return '無法生成總結：卡片數量不足';
+            }
+            
+            const adviceCard = cards[1]; // 建議位
+            const outcomeCard = cards[2]; // 結果位
+            
+            const adviceKeyword = adviceCard.keywords[0];
+            const outcomeKeyword = outcomeCard.keywords[0];
+            
+            let summary = '';
+            
+            if (question.trim()) {
+                summary += `針對你的問題，`;
+            }
+            
+            summary += `目前的狀況顯示「${cards[0].name}」的能量。`;
+            summary += `建議採取「${adviceKeyword}」的態度來面對，`;
+            
+            if (adviceCard.isReversed) {
+                summary += `但要注意可能的阻礙或需要調整的地方。`;
+            } else {
+                summary += `這將有助於你前進。`;
+            }
+            
+            summary += `最終結果指向「${outcomeKeyword}」的方向`;
+            
+            if (outcomeCard.isReversed) {
+                summary += `，但需要留意可能的挑戰或需要轉化的面向。`;
+            } else {
+                summary += `，保持信心與行動力。`;
+            }
+            
+            return summary;
+        }
+
+        // 顯示抽牌結果
+        function displayResults(cards, spreadType, question) {
+            const spread = SPREADS[spreadType];
+            let html = '';
+            
+            // 顯示問題（如果有）
+            if (question.trim()) {
+                html += `
+                    <div class="question-display">
+                        <strong>你的問題：</strong>${escapeHtml(question)}
+                    </div>
+                `;
+            }
+            
+            // 顯示卡片
+            html += '<div class="cards-container">';
+            cards.forEach((card, index) => {
+                const position = spread.positions[index];
+                const orientation = card.isReversed ? '逆位' : '正位';
+                const orientationClass = card.isReversed ? 'reversed' : 'upright';
+                const meaning = card.isReversed ? card.reversedMeaning : card.uprightMeaning;
+                
+                html += `
+                    <div class="card-result">
+                        <div class="card-position">${escapeHtml(position)}</div>
+                        <div class="card-name">${escapeHtml(card.name)}</div>
+                        <span class="card-orientation ${orientationClass}">${orientation}</span>
+                        <div class="card-keywords">
+                            ${card.keywords.map(kw => `<span class="keyword-tag">${escapeHtml(kw)}</span>`).join('')}
+                        </div>
+                        <div class="card-meaning">${escapeHtml(meaning)}</div>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            
+            // 顯示總結（三張牌）
+            if (spreadType === SPREAD_TYPES.THREE) {
+                const summary = generateSummary(cards, question);
+                html += `
+                    <div class="summary-section">
+                        <h3>📖 總結</h3>
+                        <div class="summary-text">${escapeHtml(summary)}</div>
+                    </div>
+                `;
+            }
+            
+            resultsContent.innerHTML = html;
+        }
+
+        // 抽牌事件
+        drawButton.addEventListener('click', () => {
+            const spreadType = spreadSelect.value;
+            const question = questionInput.value;
+            const allowReversed = reversedCheckbox.checked;
+            
+            const spread = SPREADS[spreadType];
+            const cards = drawCards(spread.count, allowReversed);
+            
+            displayResults(cards, spreadType, question);
+        });
+
+        // 清除事件
+        clearButton.addEventListener('click', () => {
+            resultsContent.innerHTML = `
+                <div class="initial-message">
+                    尚未抽牌，請在上方選擇牌陣後點擊「抽牌」按鈕
+                </div>
+            `;
+            questionInput.value = '';
+        });
+    </script>
+</body>
+</html>
