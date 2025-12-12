@@ -507,12 +507,17 @@
         ];
 
         // 牌陣定義
+        const SPREAD_TYPES = {
+            SINGLE: 'single',
+            THREE: 'three'
+        };
+        
         const SPREADS = {
-            single: {
+            [SPREAD_TYPES.SINGLE]: {
                 count: 1,
                 positions: ['核心提醒']
             },
-            three: {
+            [SPREAD_TYPES.THREE]: {
                 count: 3,
                 positions: ['狀況', '建議', '結果']
             }
@@ -554,6 +559,11 @@
 
         // 生成總結（三張牌）
         function generateSummary(cards, question) {
+            // 驗證卡片數量
+            if (!cards || cards.length < 3) {
+                return '無法生成總結：卡片數量不足';
+            }
+            
             const adviceCard = cards[1]; // 建議位
             const outcomeCard = cards[2]; // 結果位
             
@@ -623,7 +633,7 @@
             html += '</div>';
             
             // 顯示總結（三張牌）
-            if (spreadType === 'three') {
+            if (spreadType === SPREAD_TYPES.THREE) {
                 const summary = generateSummary(cards, question);
                 html += `
                     <div class="summary-section">
